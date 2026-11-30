@@ -12,23 +12,38 @@
 
 ```
 beishenlangrun/
-├── index.html          # 首页
-├── about.html          # 关于我们
-├── products.html       # 业务产品
-├── news.html           # 新闻动态
-├── contact.html        # 联系我们
-├── 404.html            # 自定义 404 页
+├── index.html              # 首页（公司介绍、最新动态、产品服务、业务场景、公司资质、合作模式、常见问题）
+├── products.html           # 产品服务总览（三位一体体系、产业 AI 能力、解决方案、合作方向）
+├── training.html           # AI 人才培训
+├── agents.html             # Agent 平台与部署
+├── implementation.html     # AI 项目实施（FDE 七步法）
+├── courses.html            # AI 课程列表      ── course.html?id=课程id      课程详情
+├── team.html               # 专家及讲师团队    ── teacher.html?id=讲师id     讲师详情
+├── cases.html              # 应用案例列表      ── case.html?id=案例id        案例详情
+├── news.html               # 新闻动态（分类筛选 + 超过 6 条自动分页） ── news-detail.html?id=新闻id
+├── about.html              # 关于我们
+├── contact.html            # 联系我们 + 咨询表单（mailto，无后端）
+├── privacy.html / terms.html  # 隐私政策 / 使用条款
+├── 404.html                # 自定义 404 页
 ├── assets/
-│   ├── css/style.css   # 全站共享样式（响应式 + 可访问性）
-│   ├── js/main.js      # 移动端导航等原生交互
-│   └── img/            # Logo 及派生资源（favicon-16/32、apple-touch-icon、og-image 分享图）
+│   ├── css/style.css       # 全站共享样式（响应式 + 可访问性）
+│   ├── js/main.js          # 导航、咨询表单、滚动渐显
+│   ├── js/render.js        # 讲师 / 新闻 / 案例 / 课程 / 资质的列表与详情渲染
+│   ├── data/*.js           # 内容数据：team / news / cases / courses / qualifications
+│   └── img/                # Logo、favicon、分享图及各栏目图片（team/news/cases/courses/qualifications/about）
 ├── robots.txt
 ├── sitemap.xml
-├── screenshots/        # 375 / 768 / 1440 三档宽度预览截图
+├── screenshots/            # 预览截图
 ├── README.md
-├── .gitignore
-└── package.json        # 仅声明预览脚本，无运行时依赖
+└── package.json            # 仅声明预览脚本，无运行时依赖
 ```
+
+### 怎么增删讲师、新闻、案例、课程、资质
+
+内容都在 `assets/data/` 下的 5 个文件里，每个文件开头有字段说明：复制一个 `{ ... }` 条目、改 `id` 和内容、把图片放进 `assets/img/` 对应目录即可，页面会自动更新。
+- 讲师团队默认显示 3 位，其余点「展开全部」查看；新闻超过 6 条自动分页，2 个以上分类时出现筛选。
+- 以后接入后台时，只需让 `window.BSLR_DATA` 改由接口数据填充（字段保持一致），`render.js` 不用改。
+- 课程视频、新闻视频暂只展示封面，待后台上线后再接入。
 
 ## 本地预览
 
@@ -87,7 +102,7 @@ python3 -m http.server 8080
 
 ## 内容占位
 
-页面中所有 `【待填写】` 标记的内容均为占位，待业务方提供真实信息后替换。占位清单见交付文档 `delivery.md`。
+目前仅页脚的 ICP 备案号、公安备案号为 `【待填写】` 占位，备案通过后替换。
 
 ## 工作分支与 PR
 

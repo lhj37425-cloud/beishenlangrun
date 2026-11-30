@@ -1,6 +1,7 @@
 /* ==========================================================================
    北深朗润官网 - 交互脚本
-   零依赖原生 JS。用于移动端汉堡菜单切换、联系表单占位与轻量滚动渐显。
+   零依赖原生 JS。用于移动端汉堡菜单切换、咨询表单（mailto）与轻量滚动渐显。
+   列表 / 详情的数据渲染见 assets/js/render.js。
    ========================================================================== */
 (function () {
   'use strict';
@@ -45,27 +46,64 @@
 
     // 视口变宽时，若菜单处于折叠态则确保桌面样式正常（由 CSS 媒体查询接管显示）
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setOpen(false);
       }
     });
   }
 
   /**
-   * 联系表单：前端静态占位，不实际提交。
-   * 阻止默认提交并提示「待填写」接口信息。
+   * 咨询表单（纯静态站点，无后端）：
+   * - 地址栏 ?service=training / agents / implementation / partnership 时预选「意向服务」；
+   * - 提交时校验必填项，然后用 mailto: 打开访客本机的邮件客户端，把填写内容带入邮件正文，
+   *   由访客确认后发送到公司邮箱。页面本身不保存、不上传任何信息。
+   * - 以后接入后端接口时，只需替换 submit 处理逻辑。
    */
   function initContactForm() {
-    var form = document.querySelector('[data-static-form]');
+    var form = document.querySelector('[data-contact-form]');
     if (!form) {
       return;
+    }
+    var status = form.querySelector('[data-form-status]');
+    var select = form.querySelector('select[name="service"]');
+    var match = /[?&]service=([a-z]+)/.exec(window.location.search);
+    if (select && match) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === match[1]) {
+          select.selectedIndex = i;
+        }
+      }
     }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      var notice = form.querySelector('.form__notice');
-      if (notice) {
-        notice.hidden = false;
+      if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
+        return;
+      }
+      if (form.website && form.website.value) {
+        return; // 机器人陷阱字段
+      }
+      function val(name) {
+        var el = form.elements[name];
+        return el ? String(el.value || '').trim() : '';
+      }
+      var service = select && select.selectedIndex > 0 ? select.options[select.selectedIndex].text : '';
+      var lines = [
+        '姓名：' + val('name'),
+        '公司名称：' + val('company'),
+        '联系方式：' + val('contact'),
+        '意向服务：' + service,
+        '希望解决的业务问题：' + (val('message') || '（未填写）'),
+        '',
+        '（来自北深朗润官网咨询表单）'
+      ];
+      var to = form.getAttribute('data-mailto') || 'lianluoxia@iertc.cn';
+      var href = 'mailto:' + to +
+        '?subject=' + encodeURIComponent('官网咨询：' + service + ' - ' + val('company')) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      window.location.href = href;
+      if (status) {
+        status.hidden = false;
       }
     });
   }
@@ -83,7 +121,7 @@
     }
 
     var targets = document.querySelectorAll(
-      '.section__title, .section__lead, .card, .news-item, .placeholder-block, .form, .error-page .container'
+      '.section__title, .section__lead, .card:not([data-extra]), .steps > li, .facts > div, .news-item, .form, .error-page .container'
     );
     if (!targets.length) {
       return;

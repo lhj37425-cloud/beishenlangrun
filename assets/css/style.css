@@ -136,6 +136,12 @@ select:focus-visible {
   text-decoration: none;
 }
 
+.logo-img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
 .logo-mark {
   display: inline-flex;
   align-items: center;

@@ -1,0 +1,7 @@
+# robots.txt - 北深朗润官网
+# 全站允许抓取
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.beishenlangrun.com/sitemap.xml

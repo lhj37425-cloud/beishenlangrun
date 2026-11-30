@@ -21,9 +21,10 @@ beishenlangrun/
 ├── assets/
 │   ├── css/style.css   # 全站共享样式（响应式 + 可访问性）
 │   ├── js/main.js      # 移动端导航等原生交互
-│   └── img/            # Logo / 图片（待业务方提供）
+│   └── img/            # Logo 及派生资源（favicon-16/32、apple-touch-icon、og-image 分享图）
 ├── robots.txt
 ├── sitemap.xml
+├── screenshots/        # 375 / 768 / 1440 三档宽度预览截图
 ├── README.md
 ├── .gitignore
 └── package.json        # 仅声明预览脚本，无运行时依赖
@@ -52,6 +53,14 @@ python3 -m http.server 8080
 ```
 
 然后在浏览器访问 `http://localhost:8080/` 预览首页，各页面通过导航访问。
+
+## 视觉规范（品牌设计变量）
+
+视觉取自公司 Logo（电光蓝 `#2F5BFF` → 紫罗兰 `#8B3DFF` → 粉紫 `#E3A8FF`）。颜色、字号、间距、圆角、阴影、玻璃拟态、动效时长全部定义在 `assets/css/style.css` 顶部 `:root`，页面样式只引用变量，不硬编码品牌色。
+
+- 白字承载的按钮只用「蓝→紫」段渐变（对比度 ≥ 4.99:1）；粉紫仅用于线条和装饰。
+- 动效只有轻微悬停和滚动渐显，开启「减少动画」时全部关闭；JS 不可用时内容直接可见。
+- 不引入 Web Font、字体 CDN 或图标库，图标为内联 SVG。
 
 ## 构建说明
 

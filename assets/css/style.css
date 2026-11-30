@@ -1,24 +1,72 @@
 /* ==========================================================================
    北深朗润官网 - 全站共享样式
    纯静态站点，零依赖。移动优先响应式 + 可访问性（WCAG AA）。
+   视觉语言取自公司 Logo：电光蓝 → 紫罗兰 → 粉紫渐变、圆润线条带斜切、玻璃质感。
    ========================================================================== */
 
 /* ---------- 设计变量 ---------- */
 :root {
-  --color-primary: #1a4d8f;       /* 品牌主色（深蓝，可后续替换为品牌色） */
-  --color-primary-dark: #123a6e;
-  --color-accent: #0a7d4b;        /* 辅助色 */
-  --color-text: #1f2933;          /* 正文（深灰，对比度达标） */
-  --color-text-light: #52606d;    /* 次要文字 */
-  --color-bg: #ffffff;
-  --color-bg-alt: #f4f6f8;        /* 区块交替背景 */
-  --color-border: #cbd2d9;
-  --color-link: #1a4d8f;
-  --color-link-hover: #123a6e;
-  --color-placeholder-bg: #fff3cd;  /* 「待填写」占位醒目背景 */
-  --color-placeholder-text: #856404;
-  --color-placeholder-border: #ffeeba;
+  /* —— 品牌色（Logo 三色）—— 仅在此处出现十六进制值 */
+  --brand-blue: #2F5BFF;          /* 电光蓝：白字 5.17:1 */
+  --brand-violet: #8B3DFF;        /* 紫罗兰：白字 4.99:1 */
+  --brand-pink: #E3A8FF;          /* 粉紫：仅装饰，不作文字色 / 白字底色 */
+  --brand-blue-deep: #2447D8;     /* 加深蓝：链接 / 标题，白底 7.08:1 */
+  --brand-violet-deep: #6B26CC;   /* 加深紫：悬停，白底 7.57:1 */
+  --brand-gray: #9AA0AE;          /* Logo「BS」浅灰：仅装饰线条（白底 2.62:1，不承载正文） */
 
+  /* —— 品牌色半透明（光晕 / 阴影 / 浅底）—— */
+  --brand-blue-a06: rgba(47, 91, 255, 0.06);
+  --brand-blue-a10: rgba(47, 91, 255, 0.10);
+  --brand-blue-a16: rgba(47, 91, 255, 0.16);
+  --brand-violet-a08: rgba(139, 61, 255, 0.08);
+  --brand-violet-a12: rgba(139, 61, 255, 0.12);
+  --brand-pink-a20: rgba(227, 168, 255, 0.20);
+
+  /* —— 语义色（沿用原命名）—— */
+  --color-primary: var(--brand-blue);
+  --color-primary-dark: var(--brand-blue-deep);
+  --color-accent: var(--brand-violet);
+  --color-text: #1F2233;          /* 正文深灰：白底 15.73:1 */
+  --color-text-light: #5B6172;    /* 次要文字：白底 6.18:1，#F7F8FC 底 5.82:1 */
+  --color-on-brand: #FFFFFF;      /* 品牌底上的白字 */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F7F8FC;        /* 区块交替背景 */
+  --color-border: #E4E7F0;
+  --color-border-strong: #CDD2DE; /* 表单控件边框 */
+  --color-link: var(--brand-blue-deep);
+  --color-link-hover: var(--brand-violet-deep);
+  --color-focus: var(--brand-blue);
+  --color-danger: #B42318;        /* 必填星号：白底 6.57:1 */
+  --color-placeholder-bg: #FFF3CD;  /* 「待填写」占位醒目背景 */
+  --color-placeholder-text: #856404; /* 4.96:1 */
+  --color-placeholder-border: #FFE08A;
+
+  /* —— 渐变 —— */
+  /* 白字承载：只用蓝→紫段（全程 ≥4.99:1），不含粉紫末端 */
+  --gradient-brand: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-violet) 100%);
+  --gradient-brand-deep: linear-gradient(135deg, var(--brand-blue-deep) 0%, var(--brand-violet-deep) 100%);
+  /* 三色全渐变：仅用于线条、描边、装饰 */
+  --gradient-brand-full: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-violet) 55%, var(--brand-pink) 100%);
+  --gradient-line: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-violet) 55%, var(--brand-pink) 100%);
+  --gradient-line-soft: linear-gradient(90deg, transparent 0%, var(--brand-blue-a16) 20%, var(--brand-violet-a12) 60%, transparent 100%);
+  /* 大面积浅底：低透明度光晕，避免高饱和色块 */
+  --gradient-hero:
+    radial-gradient(55% 90% at 88% 0%, var(--brand-pink-a20) 0%, transparent 70%),
+    radial-gradient(45% 80% at 8% 100%, var(--brand-blue-a10) 0%, transparent 70%);
+
+  /* —— 字号阶梯 —— */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.625rem;
+  --font-size-3xl: 2.125rem;
+  --font-size-display: 4.5rem;    /* 404 数字 */
+  --line-height-tight: 1.3;
+  --line-height-base: 1.75;
+
+  /* —— 间距 —— */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -27,12 +75,40 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-20: 5rem;
 
-  --radius: 6px;
+  /* —— 圆角 + 斜切（呼应 Logo 圆润线条与转角斜切）—— */
+  --radius-sm: 4px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --radius-chamfer: 14px 4px 14px 4px;           /* 按钮：对角大圆 + 对角小圆，模拟斜切 */
+  --radius-card: var(--radius-lg) var(--radius-sm) var(--radius-lg) var(--radius-lg); /* 卡片右上角收紧 */
+  --chamfer: 8px;
+  --clip-chamfer: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+  --clip-slant: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+
+  /* —— 阴影（蓝紫色调，3 级）—— */
+  --shadow-sm: 0 1px 2px rgba(31, 34, 51, 0.04), 0 2px 8px var(--brand-blue-a06);
+  --shadow-md: 0 10px 28px var(--brand-blue-a10), 0 2px 8px var(--brand-violet-a08);
+  --shadow-lg: 0 16px 40px rgba(31, 34, 51, 0.10), 0 4px 12px var(--brand-violet-a08);
+
+  /* —— 玻璃拟态 —— */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(205, 210, 230, 0.7);
+  --glass-blur: 12px;
+
+  /* —— 动效 —— */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 0.22s;
+  --duration-reveal: 0.6s;
+
   --max-width: 1140px;
+  --header-height: 72px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  /* 中文系统字体栈，不引入任何 Web Font / 字体 CDN */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
 }
 
 /* ---------- 重置 ---------- */
@@ -52,12 +128,15 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--font-size-base);
   color: var(--color-text);
   background-color: var(--color-bg);
-  line-height: 1.7;
+  line-height: var(--line-height-base);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 img {
@@ -69,12 +148,14 @@ img {
 a {
   color: var(--color-link);
   text-decoration: none;
+  transition: color var(--duration) var(--ease);
 }
 
 a:hover,
 a:focus {
   color: var(--color-link-hover);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* 键盘焦点可见（可访问性） */
@@ -83,8 +164,47 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* hidden 属性优先于组件 display（如 .placeholder 的 inline-block） */
+[hidden] {
+  display: none !important;
+}
+
+/* 内联 SVG 渐变定义容器（不占位、不被读屏） */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.svg-defs .stop-blue { stop-color: var(--brand-blue); }
+.svg-defs .stop-violet { stop-color: var(--brand-violet); }
+.svg-defs .stop-pink { stop-color: var(--brand-pink); }
+
+/* ---------- 工具类（替代原内联 style） ---------- */
+.text-center { text-align: center; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+
+/* 小范围强调词渐变文字（仅蓝→紫段，保证对比度；不支持时回退纯色） */
+.text-gradient {
+  color: var(--brand-blue-deep);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient {
+    background-image: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 }
 
 /* ---------- 跳转链接（可访问性：键盘直达主内容） ---------- */
@@ -94,29 +214,36 @@ select:focus-visible {
   top: 0;
   z-index: 1000;
   padding: var(--space-2) var(--space-4);
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--brand-blue-deep);
+  color: var(--color-on-brand);
   border-radius: 0 0 var(--radius) 0;
 }
 
 .skip-link:focus {
   left: 0;
-  color: #fff;
+  color: var(--color-on-brand);
 }
 
-/* ---------- 页头 ---------- */
+/* ---------- 页头（玻璃质感吸顶） ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-bg);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: saturate(160%) blur(var(--glass-blur));
+  backdrop-filter: saturate(160%) blur(var(--glass-blur));
   border-bottom: 1px solid var(--color-border);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: var(--color-bg); }
 }
 
 .header-inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -126,13 +253,16 @@ select:focus-visible {
 .site-logo {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+  letter-spacing: 0.08em;
+  color: var(--color-text);
 }
 
-.site-logo:hover {
+.site-logo:hover,
+.site-logo:focus {
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -148,10 +278,10 @@ select:focus-visible {
   justify-content: center;
   width: 36px;
   height: 36px;
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--gradient-brand);
+  color: var(--color-on-brand);
   border-radius: var(--radius);
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   font-weight: 700;
 }
 
@@ -170,37 +300,63 @@ select:focus-visible {
 
 .nav-toggle span {
   display: block;
-  height: 3px;
+  height: 2px;
   width: 100%;
   background: var(--color-text);
   border-radius: 2px;
-  transition: all 0.2s ease;
+  transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
 }
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
 
 .main-nav ul {
   list-style: none;
   display: flex;
-  gap: var(--space-6);
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
 }
 
 .main-nav a {
+  position: relative;
   display: block;
   padding: var(--space-2) 0;
   color: var(--color-text);
   font-weight: 500;
 }
 
+/* 导航下划线：品牌渐变细线，悬停 / 当前页显现 */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gradient-line);
+  border-radius: var(--radius-pill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration) var(--ease);
+}
+
 .main-nav a:hover,
 .main-nav a:focus {
-  color: var(--color-primary);
+  color: var(--brand-blue-deep);
   text-decoration: none;
 }
 
+.main-nav a:hover::after,
+.main-nav a:focus::after,
+.main-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
 .main-nav a[aria-current="page"] {
-  color: var(--color-primary);
-  border-bottom: 2px solid var(--color-primary);
+  color: var(--brand-blue-deep);
+  font-weight: 600;
 }
 
 /* ---------- 主内容 ---------- */
@@ -224,78 +380,174 @@ main {
 }
 
 .section__title {
-  font-size: 1.75rem;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
+  line-height: var(--line-height-tight);
   margin-bottom: var(--space-4);
-  color: var(--color-primary-dark);
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+/* 标题强调：下方品牌渐变短线，斜切两端呼应 Logo */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: var(--space-3);
+  background: var(--gradient-line);
+  clip-path: var(--clip-slant);
+}
+
+.text-center .section__title::after {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .section__lead {
-  font-size: 1.125rem;
+  font-size: var(--font-size-lg);
   color: var(--color-text-light);
   margin-bottom: var(--space-8);
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero（浅色底 + 低透明光晕，不做大面积高饱和渐变） ---------- */
 .hero {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: #fff;
-  padding: var(--space-16) 0;
+  position: relative;
+  background-color: var(--color-bg-alt);
+  background-image: var(--gradient-hero);
+  color: var(--color-text);
+  padding: var(--space-16) 0 var(--space-12);
   text-align: center;
+  overflow: hidden;
+}
+
+/* 底部品牌渐变细线 */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gradient-line-soft);
+}
+
+.hero__logo {
+  display: block;
+  width: fit-content;
+  margin: 0 auto var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
+
+.hero__logo img {
+  width: 120px;
+  height: auto;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.2em;
+  color: var(--color-text-light);
+}
+
+/* 两侧「BS」式浅灰细线 */
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--brand-gray);
 }
 
 .hero__title {
-  font-size: 2.25rem;
+  font-size: var(--font-size-3xl);
   font-weight: 700;
   margin-bottom: var(--space-4);
-  line-height: 1.3;
+  line-height: var(--line-height-tight);
+  letter-spacing: 0.04em;
 }
 
 .hero__subtitle {
-  font-size: 1.25rem;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
   margin-bottom: var(--space-8);
-  opacity: 0.95;
   max-width: 640px;
   margin-left: auto;
   margin-right: auto;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
 }
 
 /* ---------- 按钮 ---------- */
 .btn {
   display: inline-block;
   padding: var(--space-3) var(--space-8);
-  border-radius: var(--radius);
+  border-radius: var(--radius-chamfer);
+  font-family: inherit;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease), box-shadow var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
   text-align: center;
 }
 
-.btn--primary {
-  background: #fff;
-  color: var(--color-primary);
-  border-color: #fff;
-}
-
-.btn--primary:hover,
-.btn--primary:focus {
-  background: var(--color-bg-alt);
-  color: var(--color-primary-dark);
+.btn:hover,
+.btn:focus {
   text-decoration: none;
 }
 
+/* 品牌实心按钮：蓝→紫渐变底 + 白字（≥4.99:1），悬停加深（≥7:1） */
+.btn--solid,
+.btn--primary {
+  background: var(--gradient-brand);
+  color: var(--color-on-brand);
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--solid:hover,
+.btn--solid:focus,
+.btn--primary:hover,
+.btn--primary:focus {
+  background: var(--gradient-brand-deep);
+  color: var(--color-on-brand);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* 描边按钮：渐变描边（双层背景实现，保留圆角） */
 .btn--outline {
-  background: transparent;
-  color: #fff;
-  border-color: #fff;
+  color: var(--brand-blue-deep);
+  background:
+    linear-gradient(var(--color-bg), var(--color-bg)) padding-box,
+    var(--gradient-brand-full) border-box;
+  border-color: transparent;
 }
 
 .btn--outline:hover,
 .btn--outline:focus {
-  background: rgba(255, 255, 255, 0.15);
-  text-decoration: none;
+  color: var(--brand-violet-deep);
+  background:
+    linear-gradient(var(--color-bg-alt), var(--color-bg-alt)) padding-box,
+    var(--gradient-brand-full) border-box;
+  transform: translateY(-1px);
 }
 
 /* ---------- 卡片网格 ---------- */
@@ -305,23 +557,79 @@ main {
   grid-template-columns: 1fr;
 }
 
+/* 卡片：轻微玻璃拟态（半透明白 + 模糊 + 细边 + 蓝紫柔和阴影） */
 .card {
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
   padding: var(--space-6);
-  transition: box-shadow 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration) var(--ease), transform var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+/* 不支持 backdrop-filter 时回退为不透明白底 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card { background: var(--color-bg); }
+}
+
+/* 卡片左上角品牌渐变短线（斜切） */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: var(--space-6);
+  width: 32px;
+  height: 3px;
+  background: var(--gradient-line);
+  clip-path: var(--clip-slant);
 }
 
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--brand-blue-a16);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .card__title {
-  font-size: 1.25rem;
+  font-size: var(--font-size-xl);
   font-weight: 600;
+  line-height: var(--line-height-tight);
   margin-bottom: var(--space-2);
-  color: var(--color-primary-dark);
+  color: var(--color-text);
+}
+
+.card p {
+  color: var(--color-text-light);
+}
+
+.card--center {
+  text-align: center;
+}
+
+/* 图标：内联 SVG，描边使用品牌渐变（#bslr-gradient）；底板斜切呼应 Logo */
+.card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--brand-blue-a06), var(--brand-violet-a08));
+  clip-path: var(--clip-chamfer);
+}
+
+.card__icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: url(#bslr-gradient);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- 「待填写」占位（醒目） ---------- */
@@ -331,8 +639,13 @@ main {
   background: var(--color-placeholder-bg);
   color: var(--color-placeholder-text);
   border: 1px solid var(--color-placeholder-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   font-weight: 600;
+}
+
+/* 卡片内占位保持占位色（覆盖 .card p 的次要文字色） */
+.card .placeholder {
+  color: var(--color-placeholder-text);
 }
 
 /* 占位区块（用于大块待填写内容） */
@@ -341,7 +654,7 @@ main {
   background: var(--color-placeholder-bg);
   color: var(--color-placeholder-text);
   border: 1px dashed var(--color-placeholder-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   text-align: center;
 }
 
@@ -355,10 +668,14 @@ main {
   background: var(--color-placeholder-bg);
   color: var(--color-placeholder-text);
   border: 1px dashed var(--color-placeholder-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   font-weight: 600;
   text-align: center;
   padding: var(--space-4);
+}
+
+.placeholder-image--tall {
+  min-height: 320px;
 }
 
 /* ---------- 联系表单（前端静态占位） ---------- */
@@ -377,28 +694,35 @@ main {
 }
 
 .form__label .required {
-  color: #c0392b;
+  color: var(--color-danger);
 }
 
 .form__control {
   width: 100%;
   padding: var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius);
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   font-family: inherit;
+  color: var(--color-text);
   background: var(--color-bg);
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
 
 .form__control:focus {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--brand-blue-a10);
 }
 
 .form__hint {
   display: block;
   margin-top: var(--space-2);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   color: var(--color-text-light);
+}
+
+.form__notice {
+  margin-top: var(--space-3);
 }
 
 /* ---------- 新闻列表 ---------- */
@@ -409,32 +733,55 @@ main {
 }
 
 .news-item {
+  position: relative;
   padding: var(--space-6) 0;
-  border-bottom: 1px solid var(--color-border);
 }
 
-.news-item:last-child {
-  border-bottom: none;
+/* 品牌渐变分割线 */
+.news-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gradient-line-soft);
+}
+
+.news-item:last-child::after {
+  display: none;
 }
 
 .news-item__date {
   color: var(--color-text-light);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   margin-bottom: var(--space-2);
 }
 
 .news-item__title {
-  font-size: 1.25rem;
+  font-size: var(--font-size-xl);
   font-weight: 600;
   margin-bottom: var(--space-2);
 }
 
 /* ---------- 页脚 ---------- */
 .site-footer {
+  position: relative;
   background: var(--color-bg-alt);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-8) 0 var(--space-6);
+  padding: var(--space-12) 0 var(--space-6);
   margin-top: var(--space-16);
+}
+
+/* 顶部品牌渐变细线 */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-line);
+  opacity: 0.6;
 }
 
 .footer-inner {
@@ -447,11 +794,11 @@ main {
   display: grid;
   gap: var(--space-6);
   grid-template-columns: 1fr;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
 }
 
 .footer-col h3 {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
   margin-bottom: var(--space-3);
   color: var(--color-text);
@@ -461,6 +808,8 @@ main {
   list-style: none;
   padding: 0;
   margin: 0;
+  color: var(--color-text-light);
+  font-size: var(--font-size-sm);
 }
 
 .footer-col li {
@@ -473,15 +822,26 @@ main {
 
 .footer-col a:hover,
 .footer-col a:focus {
-  color: var(--color-primary);
+  color: var(--brand-blue-deep);
 }
 
 .footer-beian {
+  position: relative;
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
   text-align: center;
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   color: var(--color-text-light);
+}
+
+/* 备案区分割线：品牌渐变 */
+.footer-beian::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-line-soft);
 }
 
 .footer-beian a {
@@ -490,7 +850,7 @@ main {
 
 .footer-beian a:hover,
 .footer-beian a:focus {
-  color: var(--color-primary);
+  color: var(--brand-blue-deep);
 }
 
 .footer-beian .sep {
@@ -501,43 +861,71 @@ main {
 .error-page {
   text-align: center;
   padding: var(--space-16) var(--space-4);
+  background-image: var(--gradient-hero);
 }
 
 .error-page__code {
-  font-size: 5rem;
+  font-size: var(--font-size-display);
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--brand-blue-deep);
   line-height: 1;
+  letter-spacing: 0.06em;
 }
 
 .error-page__title {
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
   margin: var(--space-4) 0;
+}
+
+/* ---------- 滚动渐显（仅在 JS 判定可用且未开启减少动画时启用） ---------- */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--duration-reveal) var(--ease), transform var(--duration-reveal) var(--ease);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- 响应式断点 ---------- */
 
 /* 平板及以上 */
 @media (min-width: 768px) {
+  :root {
+    --font-size-2xl: 1.875rem;
+    --font-size-3xl: 2.75rem;
+    --font-size-display: 6rem;
+  }
+
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .footer-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1.2fr 1fr 1.4fr;
   }
 
-  .hero__title {
-    font-size: 2.75rem;
+  .section {
+    padding: var(--space-16) 0;
   }
 
-  .section__title {
-    font-size: 2rem;
+  .hero {
+    padding: var(--space-20) 0 var(--space-16);
+  }
+
+  .hero__logo img {
+    width: 150px;
   }
 }
 
 /* 桌面 */
 @media (min-width: 1024px) {
+  :root {
+    --font-size-3xl: 3.25rem;
+  }
+
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -545,10 +933,20 @@ main {
   .container {
     padding: var(--space-4) var(--space-8);
   }
+
+  .header-inner,
+  .footer-inner {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
 }
 
 /* ---------- 移动端导航（汉堡菜单） ---------- */
 @media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+  }
+
   .nav-toggle {
     display: flex;
   }
@@ -562,7 +960,7 @@ main {
     border-bottom: 1px solid var(--color-border);
     /* 默认折叠（JS 控制 aria-expanded 切换显示） */
     display: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-lg);
   }
 
   .main-nav.is-open {
@@ -580,12 +978,24 @@ main {
     border-bottom: 1px solid var(--color-border);
   }
 
-  .main-nav a[aria-current="page"] {
-    border-bottom: 2px solid var(--color-primary);
+  .main-nav a::after {
+    bottom: -1px;
   }
 
   .header-inner {
     flex-wrap: wrap;
+  }
+
+  .logo-img {
+    height: 34px;
+  }
+
+  .site-logo {
+    font-size: var(--font-size-lg);
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
   }
 }
 
@@ -600,5 +1010,38 @@ main {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+
+  /* 悬停不位移；渐显元素直接可见 */
+  .card:hover,
+  .btn:hover,
+  .btn:focus {
+    transform: none !important;
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- 打印：渐显元素强制可见，避免打印出空白区块 ---------- */
+@media print {
+  /* 渐显依赖 JS/IntersectionObserver，打印时不会触发回调，需强制显示 */
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* 吸顶页头在打印时取消固定，避免遮挡内容或重复出现 */
+  .site-header {
+    position: static !important;
+  }
+
+  /* 去掉阴影/玻璃模糊带来的打印底色差异，保证文字清晰 */
+  .card,
+  .site-header {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }

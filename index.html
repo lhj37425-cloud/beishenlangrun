@@ -7,10 +7,39 @@
   <meta name="description" content="深圳北深朗润科技发展有限公司官网：专注人工智能技术产业化应用与企业数字化转型，提供 AI 人才培养、企业级 Agent 平台、企业 FDE 转型服务。">
   <meta name="keywords" content="北深朗润,深圳北深朗润科技发展有限公司,人工智能,大模型,AI Agent,企业数字化转型,FDE">
   <link rel="canonical" href="https://www.langrunai.cn/">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <!-- 分享卡片（og:url 与 canonical 保持一致） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="北深朗润">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="北深朗润 - 首页">
+  <meta property="og:description" content="深圳北深朗润科技发展有限公司官网：专注人工智能技术产业化应用与企业数字化转型，提供 AI 人才培养、企业级 Agent 平台、企业 FDE 转型服务。">
+  <meta property="og:url" content="https://www.langrunai.cn/">
+  <meta property="og:image" content="https://www.langrunai.cn/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="北深朗润 Logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="北深朗润 - 首页">
+  <meta name="twitter:description" content="深圳北深朗润科技发展有限公司官网：专注人工智能技术产业化应用与企业数字化转型，提供 AI 人才培养、企业级 Agent 平台、企业 FDE 转型服务。">
+  <meta name="twitter:image" content="https://www.langrunai.cn/assets/img/og-image.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <!-- 品牌渐变定义：供图标描边 stroke="url(#bslr-gradient)" 复用 -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bslr-gradient" x1="0" y1="1" x2="1" y2="0">
+        <stop class="stop-blue" offset="0"/>
+        <stop class="stop-violet" offset="0.55"/>
+        <stop class="stop-pink" offset="1"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <a class="skip-link" href="#main">跳到主内容</a>
 
   <header class="site-header">
@@ -41,12 +70,18 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">北深朗润</h1>
+        <div class="hero__logo">
+          <img src="assets/img/logo.png" width="480" height="369" alt="北深朗润 Logo">
+        </div>
+        <p class="hero__eyebrow">深圳北深朗润科技发展有限公司</p>
+        <h1 class="hero__title"><span class="text-gradient">北深朗润</span></h1>
         <p class="hero__subtitle">
           人工智能技术产业化应用与企业数字化转型服务商
         </p>
-        <a class="btn btn--primary" href="about.html">了解我们</a>
-        <a class="btn btn--outline" href="contact.html">联系我们</a>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="about.html">了解我们</a>
+          <a class="btn btn--outline" href="contact.html">联系我们</a>
+        </div>
       </div>
     </section>
 
@@ -66,21 +101,23 @@
         <p class="section__lead">我们的核心业务方向。</p>
         <div class="grid">
           <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.5V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5"/><path d="M21 9.5V14"/></svg></span>
             <h3 class="card__title">AI 人才培养</h3>
             <p>面向高校学生、工程师、企业管理人员及技术团队，开展 AI 应用和 FDE 人才培养。</p>
           </article>
           <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4"/><circle cx="12" cy="3.5" r="0.5"/><path d="M9 12v1.5M15 12v1.5"/><path d="M2 12v3M22 12v3"/></svg></span>
             <h3 class="card__title">企业级 Agent 平台</h3>
             <p>连接企业知识、数据、系统与业务流程，支持企业建设和运行 AI 应用。</p>
           </article>
           <article class="card">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h6l2 3h8"/><path d="M4 18h6l2-3h8"/><circle cx="4" cy="6" r="1.5"/><circle cx="4" cy="18" r="1.5"/><path d="M17 6l3 3-3 3"/></svg></span>
             <h3 class="card__title">企业 FDE 转型服务</h3>
             <p>进入企业业务场景，提供从问题诊断、方案设计到实施和优化的服务。</p>
           </article>
         </div>
-        <p style="margin-top: var(--space-8); text-align: center;">
-          <a class="btn btn--primary" href="products.html"
-             style="background: var(--color-primary); color: #fff; border-color: var(--color-primary);">
+        <p class="mt-8 text-center">
+          <a class="btn btn--solid" href="products.html">
             查看全部业务产品
           </a>
         </p>
@@ -89,11 +126,10 @@
 
     <!-- 行动召唤 -->
     <section class="section">
-      <div class="container" style="text-align: center;">
+      <div class="container text-center">
         <h2 class="section__title">与我们合作</h2>
         <p class="section__lead">如有合作意向，欢迎与我们联系。</p>
-        <a class="btn btn--primary" href="contact.html"
-           style="background: var(--color-primary); color: #fff; border-color: var(--color-primary);">
+        <a class="btn btn--solid" href="contact.html">
           联系我们
         </a>
       </div>
@@ -133,7 +169,7 @@
         <p>
           &copy; <span id="year">2026</span> 深圳北深朗润科技发展有限公司 版权所有
         </p>
-        <p style="margin-top: var(--space-2);">
+        <p class="mt-2">
           <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">【待填写】ICP备XXXXXXXX号</a>
           <span class="sep">｜</span>
           <span>【待填写】公网安备XXXXXXXXXXXXX号</span>

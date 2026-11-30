@@ -1,0 +1,11 @@
+{
+  "name": "beishenlangrun",
+  "version": "0.1.0",
+  "description": "北深朗润中文官方网站（纯静态站点）",
+  "private": true,
+  "scripts": {
+    "preview": "npx --yes http-server . -p 8080",
+    "build": "echo \"零构建：源码即产物，直接托管仓库根目录。\" && exit 0"
+  },
+  "license": "UNLICENSED"
+}

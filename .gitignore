@@ -1,0 +1,21 @@
+# 依赖与构建产物（即便无 Node 运行时依赖也预留）
+node_modules/
+dist/
+.npm/
+
+# 环境变量与密钥（禁止提交实际值）
+.env
+.env.*
+*.pem
+*.key
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志
+*.log
+npm-debug.log*

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北深朗润 - 联系我们</title>
+  <meta name="description" content="联系北深朗润，获取电话、邮箱与公司地址信息。">
+  <meta name="keywords" content="北深朗润,联系我们,电话,邮箱,地址">
+  <link rel="canonical" href="https://www.langrunai.cn/contact.html">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="北深朗润首页">
+        <img class="logo-img" src="assets/img/logo-sm.png" width="52" height="40" alt="北深朗润 Logo">
+        <span>北深朗润</span>
+      </a>
+      <button class="nav-toggle" type="button"
+              aria-label="切换导航菜单" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="products.html">业务产品</a></li>
+          <li><a href="news.html">新闻动态</a></li>
+          <li><a href="contact.html" aria-current="page">联系我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">联系我们</h1>
+        <p class="hero__subtitle">欢迎与北深朗润取得联系</p>
+      </div>
+    </section>
+
+    <!-- 联系信息 -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">联系方式</h2>
+        <div class="grid">
+          <article class="card">
+            <h3 class="card__title">电话</h3>
+            <p><a href="tel:13760446144">137 6044 6144</a></p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">邮箱</h3>
+            <p><a href="mailto:lianluoxia@iertc.cn">lianluoxia@iertc.cn</a></p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">地址</h3>
+            <p>广东省深圳市南山区粤海街道高新区社区高新南七道015号深港产学研基地E311</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系表单（前端静态占位，不接后端） -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">在线留言</h2>
+        <p class="section__lead">填写以下信息，我们将尽快与您联系。</p>
+
+        <!--
+          注意：此表单为前端静态占位结构，不连接后端、不实际提交。
+          提交接口待后续接入，JS 会拦截提交并提示占位信息。
+        -->
+        <form class="form" data-static-form novalidate>
+          <div class="form__group">
+            <label class="form__label" for="name">
+              姓名 <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input class="form__control" type="text" id="name" name="name"
+                   autocomplete="name" required>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="phone">
+              电话 <span class="required" aria-hidden="true">*</span>
+            </label>
+            <input class="form__control" type="tel" id="phone" name="phone"
+                   autocomplete="tel" required>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="email">邮箱</label>
+            <input class="form__control" type="email" id="email" name="email"
+                   autocomplete="email">
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="message">
+              留言内容 <span class="required" aria-hidden="true">*</span>
+            </label>
+            <textarea class="form__control" id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <div class="form__group">
+            <button class="btn btn--primary" type="submit"
+                    style="background: var(--color-primary); color: #fff; border-color: var(--color-primary);">
+              提交留言
+            </button>
+            <span class="form__notice placeholder" role="status" aria-live="polite" hidden>
+              【待填写】表单提交接口未接入，留言暂未发送。请联系上方电话或邮箱。
+            </span>
+          </div>
+
+          <p class="form__hint">
+            <span class="placeholder">【待填写】表单提交接口</span> 待后续接入后端后启用。
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 地图占位 -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">公司位置</h2>
+        <div class="placeholder-image" style="min-height: 320px;" role="img"
+             aria-label="【待填写】公司地图位置">
+          【待填写】公司地图 / 嵌入地图组件（地址：深港产学研基地E311）
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>北深朗润</h3>
+          <ul>
+            <li>深圳北深朗润科技发展有限公司</li>
+            <li>人工智能产业化应用与企业数字化转型</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>快速导航</h3>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="products.html">业务产品</a></li>
+            <li><a href="news.html">新闻动态</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>联系方式</h3>
+          <ul>
+            <li>电话：<a href="tel:13760446144">137 6044 6144</a></li>
+            <li>邮箱：<a href="mailto:lianluoxia@iertc.cn">lianluoxia@iertc.cn</a></li>
+            <li>地址：广东省深圳市南山区粤海街道高新区社区高新南七道015号深港产学研基地E311</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-beian">
+        <p>
+          &copy; <span id="year">2026</span> 深圳北深朗润科技发展有限公司 版权所有
+        </p>
+        <p style="margin-top: var(--space-2);">
+          <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">【待填写】ICP备XXXXXXXX号</a>
+          <span class="sep">｜</span>
+          <span>【待填写】公网安备XXXXXXXXXXXXX号</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

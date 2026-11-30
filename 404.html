@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - 页面未找到 | 北深朗润</title>
+  <meta name="description" content="您访问的页面不存在。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="北深朗润首页">
+        <img class="logo-img" src="assets/img/logo-sm.png" width="52" height="40" alt="北深朗润 Logo">
+        <span>北深朗润</span>
+      </a>
+      <button class="nav-toggle" type="button"
+              aria-label="切换导航菜单" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="main-nav" id="primary-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="products.html">业务产品</a></li>
+          <li><a href="news.html">新闻动态</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="error-page">
+      <div class="container">
+        <p class="error-page__code">404</p>
+        <h1 class="error-page__title">页面未找到</h1>
+        <p>抱歉，您访问的页面不存在或已被移除。</p>
+        <p style="margin-top: var(--space-8);">
+          <a class="btn btn--primary" href="index.html"
+             style="background: var(--color-primary); color: #fff; border-color: var(--color-primary);">
+            返回首页
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-beian">
+        <p>
+          &copy; <span id="year">2026</span> 深圳北深朗润科技发展有限公司 版权所有
+        </p>
+        <p style="margin-top: var(--space-2);">
+          <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">【待填写】ICP备XXXXXXXX号</a>
+          <span class="sep">｜</span>
+          <span>【待填写】公网安备XXXXXXXXXXXXX号</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

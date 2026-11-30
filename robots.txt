@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.beishenlangrun.com/sitemap.xml
+Sitemap: https://www.langrunai.cn/sitemap.xml

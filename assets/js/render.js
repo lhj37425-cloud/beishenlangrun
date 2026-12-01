@@ -9,7 +9,7 @@
   'use strict';
 
   var DATA = window.BSLR_DATA || {};
-  var SITE = 'https://www.langrunai.cn/';
+  var SITE = 'https://www.longrunai.com.cn/';
   var NEWS_PAGE_SIZE = 6;   // 新闻每页条数
   var TEAM_INITIAL = 3;     // 专家及讲师团队默认显示人数
 

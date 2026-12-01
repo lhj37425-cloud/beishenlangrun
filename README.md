@@ -86,7 +86,7 @@ python3 -m http.server 8080
 
 ## 部署要求
 
-- **域名**：`langrunai.cn`（网站主地址 `https://www.langrunai.cn/`，canonical、sitemap、robots 均已使用）。DNS 需同时解析 `langrunai.cn` 与 `www.langrunai.cn`，并把裸域 301 跳转到 `www`。
+- **域名**：`longrunai.com.cn`（网站主地址 `https://www.longrunai.com.cn/`，canonical、sitemap、robots 均已使用）。DNS 需同时解析 `longrunai.com.cn` 与 `www.longrunai.com.cn`，并把裸域 301 跳转到 `www`。
 - **目标服务器**：国内云服务器（广州或深圳，配置另行讨论）。
 - **托管方式**：
   - nginx 直接 serve 静态文件；或

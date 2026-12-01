@@ -1,7 +1,7 @@
 /* ==========================================================================
    北深朗润官网 - 数据渲染脚本
    零依赖原生 JS。读取 assets/data/*.js 写入的 window.BSLR_DATA，渲染讲师、新闻、
-   案例、课程、资质的列表与详情。以后接后台时，只需让 window.BSLR_DATA 改由接口
+   案例、课程的列表与详情。以后接后台时，只需让 window.BSLR_DATA 改由接口
    数据填充（字段保持一致），本文件无需改动。
    页面通过 <body data-page="xxx"> 声明类型；容器通过 data-render="xxx" 标记。
    ========================================================================== */
@@ -12,7 +12,6 @@
   var SITE = 'https://www.langrunai.cn/';
   var NEWS_PAGE_SIZE = 6;   // 新闻每页条数
   var TEAM_INITIAL = 3;     // 专家及讲师团队默认显示人数
-  var QUAL_INITIAL = 3;     // 首页资质默认显示项数
 
   /* ---------- 工具函数 ---------- */
   function esc(value) {
@@ -209,73 +208,6 @@
     var picks = featured.concat(cases.filter(function (c) { return !c.featured; })).slice(0, 3);
     fill('home-cases', picks.map(function (c) { return caseCard(c); }).join(''));
 
-    renderQualifications();
-  }
-
-  function renderQualifications() {
-    var nodes = slots('qualifications');
-    if (!nodes.length) {
-      return;
-    }
-    var items = list('qualifications').sort(function (a, b) {
-      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || byOrder(a, b);
-    });
-    var grid = nodes[0];
-    grid.innerHTML = items.map(function (q, i) {
-      var extra = i >= QUAL_INITIAL;
-      return '<article class="card card--media qual-card"' + (extra ? ' data-extra hidden' : '') + '>' +
-        '<button type="button" data-zoom="' + esc(q.image) + '" data-zoom-title="' + esc(q.title) + '" aria-label="放大查看：' + esc(q.title) + '">' +
-        '<span class="card__media"><img src="' + esc(q.image) + '" alt="' + esc(q.title) + '" loading="lazy" decoding="async"><span class="zoom-mark" aria-hidden="true">+</span></span>' +
-        '</button>' +
-        '<div class="card__body"><h3 class="card__title">' + esc(q.title) + '</h3><p>' + esc(q.description) + '</p></div>' +
-        '</article>';
-    }).join('');
-
-    var more = document.querySelector('[data-qual-toggle]');
-    if (more) {
-      if (items.length > QUAL_INITIAL) {
-        var openLabel = '查看全部资质（共 ' + items.length + ' 项）';
-        more.textContent = openLabel;
-        more.hidden = false;
-        bindToggle(more, grid, openLabel, '收起全部资质');
-      } else {
-        more.hidden = true;
-      }
-    }
-    bindLightbox(grid);
-  }
-
-  /** 资质放大：原生 <dialog>；不支持 dialog 时直接打开图片 */
-  function bindLightbox(scope) {
-    var dialog = document.querySelector('[data-lightbox]');
-    scope.addEventListener('click', function (event) {
-      var trigger = event.target.closest ? event.target.closest('[data-zoom]') : null;
-      if (!trigger) {
-        return;
-      }
-      var src = trigger.getAttribute('data-zoom');
-      if (!dialog || typeof dialog.showModal !== 'function') {
-        window.open(src, '_blank');
-        return;
-      }
-      dialog.querySelector('[data-lightbox-title]').textContent = trigger.getAttribute('data-zoom-title');
-      var img = dialog.querySelector('img');
-      img.src = src;
-      img.alt = trigger.getAttribute('data-zoom-title');
-      dialog.showModal();
-    });
-    if (dialog && !dialog.hasAttribute('data-bound')) {
-      dialog.setAttribute('data-bound', '');
-      dialog.querySelector('[data-lightbox-close]').addEventListener('click', function () {
-        dialog.close();
-      });
-      // 点击遮罩关闭
-      dialog.addEventListener('click', function (event) {
-        if (event.target === dialog) {
-          dialog.close();
-        }
-      });
-    }
   }
 
   /* ---------- AI 课程 ---------- */

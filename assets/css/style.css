@@ -1109,10 +1109,6 @@ main {
   height: 100%;
 }
 
-.qual-card .card__media {
-  display: block;
-}
-
 .card__media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -1607,79 +1603,6 @@ main {
   padding: var(--space-8);
   text-align: center;
   color: var(--color-text-light);
-}
-
-/* ---------- 资质放大框（原生 dialog） ---------- */
-.qual-card button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: var(--color-bg-alt);
-  cursor: zoom-in;
-}
-
-.qual-card .card__media {
-  aspect-ratio: 4 / 3;
-}
-
-.qual-card .card__media img {
-  object-fit: contain;
-  padding: var(--space-3);
-}
-
-.zoom-mark {
-  position: absolute;
-  right: var(--space-3);
-  bottom: var(--space-3);
-  width: 32px;
-  height: 32px;
-  line-height: 32px;
-  text-align: center;
-  font-weight: 700;
-  color: var(--color-on-brand);
-  background: var(--gradient-brand);
-  border-radius: 50%;
-}
-
-.lightbox {
-  width: min(92vw, 960px);
-  max-height: 92vh;
-  margin: auto;
-  padding: var(--space-4);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-lg);
-}
-
-.lightbox::backdrop {
-  background: rgba(31, 34, 51, 0.6);
-}
-
-.lightbox__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-4);
-  margin-bottom: var(--space-3);
-}
-
-.lightbox__close {
-  width: 40px;
-  height: 40px;
-  font-size: var(--font-size-xl);
-  line-height: 1;
-  color: var(--color-text);
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.lightbox img {
-  max-height: calc(92vh - 120px);
-  margin: 0 auto;
-  object-fit: contain;
 }
 
 /* ---------- 表单补充（下拉、勾选） ---------- */

@@ -368,8 +368,7 @@
     fill('detail',
       '<div class="detail">' +
       '<div class="detail__main">' +
-      '<figure><img class="detail__cover" src="' + esc(c.image) + '" alt="' + esc(c.title) + '" width="1200" height="399">' +
-      '<figcaption class="cover-note">应用案例示意图 · ' + esc(c.industry) + '</figcaption></figure>' +
+      '<figure><img class="detail__cover" src="' + esc(c.image) + '" alt="' + esc(c.title) + '" width="1200" height="399"></figure>' +
       (c.highlight ? '<p class="quote mt-6">' + esc(c.highlight) + '</p>' : '') +
       '<section class="detail__block mt-8"><p class="eyebrow">实施过程</p>' +
       '<ol class="steps steps--1">' +

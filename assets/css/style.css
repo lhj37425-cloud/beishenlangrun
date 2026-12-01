@@ -1002,12 +1002,6 @@ main {
   box-shadow: var(--shadow-md);
 }
 
-.split__media figcaption {
-  margin-top: var(--space-2);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-light);
-}
-
 .prose p + p {
   margin-top: var(--space-4);
 }

@@ -12,7 +12,7 @@
 
 ```
 beishenlangrun/
-├── index.html              # 首页（公司介绍、最新动态、产品服务、业务场景、公司资质、合作模式、常见问题）
+├── index.html              # 首页（公司介绍、最新动态、产品服务、业务场景、合作模式、常见问题）
 ├── products.html           # 产品服务总览（三位一体体系、产业 AI 能力、解决方案、合作方向）
 ├── training.html           # AI 人才培训
 ├── agents.html             # Agent 平台与部署
@@ -28,9 +28,9 @@ beishenlangrun/
 ├── assets/
 │   ├── css/style.css       # 全站共享样式（响应式 + 可访问性）
 │   ├── js/main.js          # 导航、咨询表单、滚动渐显
-│   ├── js/render.js        # 讲师 / 新闻 / 案例 / 课程 / 资质的列表与详情渲染
-│   ├── data/*.js           # 内容数据：team / news / cases / courses / qualifications
-│   └── img/                # Logo、favicon、分享图及各栏目图片（team/news/cases/courses/qualifications/about）
+│   ├── js/render.js        # 讲师 / 新闻 / 案例 / 课程的列表与详情渲染
+│   ├── data/*.js           # 内容数据：team / news / cases / courses
+│   └── img/                # Logo、favicon、分享图及各栏目图片（team/news/cases/courses/about）
 ├── robots.txt
 ├── sitemap.xml
 ├── screenshots/            # 预览截图
@@ -38,9 +38,9 @@ beishenlangrun/
 └── package.json            # 仅声明预览脚本，无运行时依赖
 ```
 
-### 怎么增删讲师、新闻、案例、课程、资质
+### 怎么增删讲师、新闻、案例、课程
 
-内容都在 `assets/data/` 下的 5 个文件里，每个文件开头有字段说明：复制一个 `{ ... }` 条目、改 `id` 和内容、把图片放进 `assets/img/` 对应目录即可，页面会自动更新。
+内容都在 `assets/data/` 下的 4 个文件里，每个文件开头有字段说明：复制一个 `{ ... }` 条目、改 `id` 和内容、把图片放进 `assets/img/` 对应目录即可，页面会自动更新。
 - 讲师团队默认显示 3 位，其余点「展开全部」查看；新闻超过 6 条自动分页，2 个以上分类时出现筛选。
 - 以后接入后台时，只需让 `window.BSLR_DATA` 改由接口数据填充（字段保持一致），`render.js` 不用改。
 - 课程视频、新闻视频暂只展示封面，待后台上线后再接入。

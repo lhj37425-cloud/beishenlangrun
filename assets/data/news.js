@@ -1,12 +1,6 @@
 /*
- * 新闻动态数据（news.html 列表、news-detail.html?id=xxx 详情、首页「最新动态」都读这里）。
- * 列表按 date 倒序自动排列，每页 6 条，超过自动分页；不需要手动排序。
- * 增加新闻：复制一个 { ... } 条目，改 id（小写字母、数字、短横线，全站唯一）、title、date（YYYY-MM-DD）、
- *       category 分类、cover 封面（建议 1200×675）、summary 摘要、body 正文。
- *       body 由段落组成：{ type: 'text', text: '一段文字' } 或 { type: 'image', src: '图片路径', caption: '图片说明' }。
- *       gallery 是正文之外的现场照片（可为空数组）。hasVideo 仅作标记：视频暂不上线，页面只显示封面。
- * 删除新闻：删掉对应条目即可。
- * 本文件由数据驱动渲染（assets/js/render.js）；以后接后台时，只需把这里替换为接口数据。
+ * 仅作为数据库种子来源，网站已改为读取后台数据（/api/public/site-data.js）。
+ * 由 server/db/seed.js 导入 SQLite；请勿在网站页面继续引用本文件。
  */
 window.BSLR_DATA = window.BSLR_DATA || {};
 window.BSLR_DATA.news = [

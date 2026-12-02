@@ -1,9 +1,6 @@
 /*
- * AI 课程数据（courses.html 列表、course.html?id=xxx 详情都读这里）。
- * 字段：name 课程名；category 分类；cover 封面（16:9，建议 1200×675）；summary 一句话目标；intro 课程介绍；
- *       audience 适合人群；teacherIds 授课讲师（填 team.js 里的 id）；facts 课程信息 [名称, 内容]；
- *       outline 课程大纲；outcomes 学完你能做到 [标题, 说明]；clips 课程片段封面（视频暂不上线，只显示封面）；order 排序。
- * 本文件由数据驱动渲染（assets/js/render.js）；以后接后台时，只需把这里替换为接口数据。
+ * 仅作为数据库种子来源，网站已改为读取后台数据（/api/public/site-data.js）。
+ * 由 server/db/seed.js 导入 SQLite；请勿在网站页面继续引用本文件。
  */
 window.BSLR_DATA = window.BSLR_DATA || {};
 window.BSLR_DATA.courses = [

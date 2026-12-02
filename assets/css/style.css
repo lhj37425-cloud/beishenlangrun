@@ -1858,3 +1858,6 @@ select.form__control {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+/* 后台课程片段：HTML5 video 直接播放（由 assets/js/render.js clipsHtml 渲染） */
+.card__media video{width:100%;height:100%;object-fit:cover;display:block;background:#000}

@@ -3,9 +3,10 @@ node_modules/
 dist/
 .npm/
 
-# 环境变量与密钥（禁止提交实际值）
+# 环境变量与密钥（禁止提交实际值；.env.example 只含示例值，需要交付）
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
@@ -19,3 +20,7 @@ desktop.ini
 # 日志
 *.log
 npm-debug.log*
+
+# 运行期数据目录（数据库 + 上传文件，禁止提交）
+/data/
+/uploads/

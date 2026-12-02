@@ -1,0 +1,24 @@
+# 北深朗润官网 · systemd 服务示例
+# 复制到 /etc/systemd/system/bslr.service 后 systemctl daemon-reload && systemctl enable --now bslr
+
+[Unit]
+Description=Beishen Langrun website admin backend (Node)
+After=network.target
+
+[Service]
+Type=simple
+User=bslr
+Group=bslr
+WorkingDirectory=/srv/bslr/app
+EnvironmentFile=/srv/bslr/bslr.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+# 加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/bslr/data
+
+[Install]
+WantedBy=multi-user.target

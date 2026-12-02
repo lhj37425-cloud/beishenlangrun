@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>北深朗润管理后台</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-side">
+      <h2>北深朗润后台</h2>
+      <nav id="side-nav">
+        <a href="#/teachers">讲师团队</a>
+        <a href="#/news">新闻</a>
+        <a href="#/videos">视频</a>
+        <a href="#/media">图片素材</a>
+        <a href="#/courses">AI 课程</a>
+        <a href="#/cases">应用案例</a>
+        <a href="#/users" data-admin-only>账号管理</a>
+        <a href="#/logs" data-admin-only>操作日志</a>
+      </nav>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-top">
+        <span class="who" id="current-user"></span>
+        <button type="button" class="btn btn--small" id="btn-password">修改密码</button>
+        <button type="button" class="btn btn--small" id="btn-logout">退出</button>
+      </header>
+      <main id="view" class="admin-view"></main>
+    </div>
+  </div>
+  <script src="/admin/assets/upload-rules.js"></script>
+  <script src="/admin/assets/blocks-editor.js"></script>
+  <script src="/admin/assets/admin.js"></script>
+</body>
+</html>

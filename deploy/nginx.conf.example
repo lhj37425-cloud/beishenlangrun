@@ -1,0 +1,84 @@
+# 北深朗润官网 · Nginx 站点配置示例（部署时改 server_name / 证书 / 路径）
+# 形态参考 evoldream.tech：Nginx 托管静态 + 反代 Node（/api、/admin）+ 上传文件独立目录。
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com;                     # TODO 改成实际域名
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name example.com;                     # TODO 改成实际域名
+
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;   # TODO
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;    # TODO
+
+    # Web 根 = 仓库根目录（示例路径）
+    root /srv/bslr/app;
+    index index.html;
+
+    # 视频上传 50MB + 表单余量
+    client_max_body_size 55m;
+
+    # ---- 安全头（与参考站一致） ----
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+
+    # ---- 白名单：先拒绝敏感目录与文件（放在最前） ----
+    location ~ ^/(server|data|deploy|node_modules|screenshots)/ { return 404; }
+    location ~ /\. { return 404; }                       # .git、.env 等
+    location ~ \.(md|json|sqlite|example)$ { return 404; }  # README、package.json、*.sqlite
+
+    # ---- 反代后台 Node 进程（^~ 使 /api/ 优先于上方扩展名拒绝规则，
+    #      否则 /api/public/site-data.json 会被正则 location 拦成 404） ----
+    location ^~ /api/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # site-data.js 由 Node 设置 no-store，保证下架立即生效
+    }
+    location /admin {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    # ---- 上传文件（UUID 文件名不变，长缓存；mp4 天然支持 Range） ----
+    location /uploads/ {
+        alias /srv/bslr/data/uploads/;
+        add_header X-Content-Type-Options nosniff;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        location ~ /\. { return 404; }
+    }
+
+    # ---- 静态资源：一周缓存 ----
+    location /assets/ {
+        add_header Cache-Control "max-age=604800";
+        try_files $uri =404;
+    }
+
+    # ---- HTML 不缓存（内容可随后台即时变化） ----
+    location ~ ^/[a-z0-9-]+\.html$ {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+    location = / {
+        add_header Cache-Control "no-cache";
+        try_files /index.html =404;
+    }
+    location = /robots.txt { try_files $uri =404; }
+    location = /sitemap.xml { try_files $uri =404; }
+
+    # 其余一律 404
+    location / { return 404; }
+}

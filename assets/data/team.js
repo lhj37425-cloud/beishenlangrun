@@ -1,11 +1,6 @@
 /*
- * 专家及讲师团队数据（team.html 列表、teacher.html?id=xxx 详情、课程详情的授课讲师都读这里）。
- * 增加讲师：复制一个 { ... } 条目，改 id（只用小写字母、数字、短横线，全站唯一）和各字段，照片放 assets/img/team/。
- * 删除讲师：删掉对应条目即可（如有课程的 teacherIds 引用了这个 id，一并删掉引用）。
- * 字段：name 姓名；role 身份/职务；tagline 一句话介绍；highlights 亮点（列表卡上显示）；
- *       bio 个人简介（每段一个字符串）；experience 主要经历；photo 照片相对路径（正方形，建议 480×480）；
- *       featured 预留标记（当前不影响展示）；order 排序（数字小的在前，列表页默认只显示前 3 位，其余点「展开全部」）。
- * 本文件由数据驱动渲染（assets/js/render.js）；以后接后台时，只需把这里替换为接口数据。
+ * 仅作为数据库种子来源，网站已改为读取后台数据（/api/public/site-data.js）。
+ * 由 server/db/seed.js 导入 SQLite；请勿在网站页面继续引用本文件。
  */
 window.BSLR_DATA = window.BSLR_DATA || {};
 window.BSLR_DATA.team = [

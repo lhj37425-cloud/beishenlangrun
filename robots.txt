@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.langrunai.cn/sitemap.xml
+Sitemap: https://www.longrunai.com.cn/sitemap.xml

@@ -1,9 +1,6 @@
 /*
- * 应用案例数据（cases.html 列表、case.html?id=xxx 详情、首页「业务场景」都读这里）。
- * 首页优先展示 featured: true 的案例（最多 3 个），不足 3 个时按 order 补齐。
- * 字段：no 编号；industry 行业；title 标题；summary 案例概览；image 配图（建议 1200×399）；problem 业务问题；
- *       steps 应用方式（实施过程）；people 人员分工；deliverables 交付成果；highlight 亮点；evaluation 评估重点；order 排序。
- * 本文件由数据驱动渲染（assets/js/render.js）；以后接后台时，只需把这里替换为接口数据。
+ * 仅作为数据库种子来源，网站已改为读取后台数据（/api/public/site-data.js）。
+ * 由 server/db/seed.js 导入 SQLite；请勿在网站页面继续引用本文件。
  */
 window.BSLR_DATA = window.BSLR_DATA || {};
 window.BSLR_DATA.cases = [

@@ -1,11 +1,27 @@
 {
   "name": "beishenlangrun",
-  "version": "0.1.0",
-  "description": "北深朗润中文官方网站（纯静态站点）",
+  "version": "0.2.0",
+  "description": "北深朗润中文官方网站（静态站点 + 管理后台 + SQLite）",
   "private": true,
   "scripts": {
-    "preview": "npx --yes http-server . -p 8080",
+    "start": "node server/index.js",
+    "migrate": "node server/db/migrate.js",
+    "seed": "node server/db/seed.js",
+    "create-admin": "node server/scripts/create-admin.js",
+    "test": "node --test \"server/test/*.test.js\"",
+    "preview": "node server/index.js",
     "build": "echo \"零构建：源码即产物，直接托管仓库根目录。\" && exit 0"
   },
-  "license": "UNLICENSED"
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5",
+    "better-sqlite3": "^13",
+    "multer": "^2"
+  },
+  "devDependencies": {
+    "supertest": "^7"
+  }
 }

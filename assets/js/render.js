@@ -1,8 +1,7 @@
 /* ==========================================================================
    北深朗润官网 - 数据渲染脚本
-   零依赖原生 JS。读取 assets/data/*.js 写入的 window.BSLR_DATA，渲染讲师、新闻、
-   案例、课程的列表与详情。以后接后台时，只需让 window.BSLR_DATA 改由接口
-   数据填充（字段保持一致），本文件无需改动。
+   零依赖原生 JS。读取 /api/public/site-data.js 写入的 window.BSLR_DATA（后台
+   管理的数据，仅含已上架内容），渲染讲师、新闻、案例、课程的列表与详情。
    页面通过 <body data-page="xxx"> 声明类型；容器通过 data-render="xxx" 标记。
    ========================================================================== */
 (function () {
@@ -30,6 +29,15 @@
 
   function byDateDesc(a, b) {
     return String(b.date || '').localeCompare(String(a.date || ''));
+  }
+
+  /** 新闻排序：置顶优先，其余按日期倒序（后台 is_pinned → pinned）。 */
+  function sortNews(a, b) {
+    var diff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+    if (diff !== 0) {
+      return diff;
+    }
+    return byDateDesc(a, b);
   }
 
   function find(items, id) {
@@ -200,7 +208,7 @@
 
   /* ---------- 首页 ---------- */
   function renderHome() {
-    var news = list('news').sort(byDateDesc).slice(0, 3);
+    var news = list('news').sort(sortNews).slice(0, 3);
     fill('home-news', news.length ? news.map(newsCard).join('') : '<p class="empty-note">暂无动态</p>');
 
     var cases = list('cases').sort(byOrder);
@@ -253,12 +261,7 @@
       }).join('') + '</ol></section>'
       : '';
 
-    var clips = (c.clips || []).length
-      ? '<section class="detail__block"><h2>课程片段</h2><div class="grid">' + c.clips.map(function (v) {
-        return '<figure class="card card--media"><div class="card__media"><img src="' + esc(v.cover) + '" alt="' + esc(v.title) + '" loading="lazy" decoding="async" width="1200" height="675"></div>' +
-          '<figcaption class="card__body"><p class="card__title">' + esc(v.title) + '</p></figcaption></figure>';
-      }).join('') + '</div><p class="cover-note">片段视频暂未上线，此处展示片段封面；如需了解课程内容，欢迎咨询。</p></section>'
-      : '';
+    var clips = clipsHtml(c.clips);
 
     var teacherCards = teachers.length
       ? '<section class="detail__block"><h2>授课讲师</h2><div class="grid">' + teachers.map(function (p) { return personCard(p, false); }).join('') + '</div></section>'
@@ -393,7 +396,7 @@
     if (!grid) {
       return;
     }
-    var all = list('news').sort(byDateDesc);
+    var all = list('news').sort(sortNews);
     var filterBar = document.querySelector('[data-news-filter]');
     var pager = document.querySelector('[data-news-pager]');
     var categories = [];
@@ -490,7 +493,7 @@
   }
 
   function renderNewsDetail() {
-    var all = list('news').sort(byDateDesc);
+    var all = list('news').sort(sortNews);
     var n = find(all, param('id'));
     if (!n) {
       notFound('没有找到这条新闻', 'news.html', '返回新闻动态');
@@ -509,13 +512,7 @@
         '<time datetime="' + esc(n.date) + '">' + dateText(n.date) + '</time>';
     }
 
-    var body = (n.body || []).map(function (block) {
-      if (block.type === 'image') {
-        return '<figure><img src="' + esc(block.src) + '" alt="' + esc(block.caption) + '" loading="lazy" decoding="async">' +
-          (block.caption ? '<figcaption>' + esc(block.caption) + '</figcaption>' : '') + '</figure>';
-      }
-      return '<p>' + esc(block.text) + '</p>';
-    }).join('');
+    var body = newsBodyHtml(n.body);
 
     var gallery = (n.gallery || []).length
       ? '<h2 class="eyebrow mt-8">现场照片</h2><div class="gallery">' + n.gallery.map(function (src, i) {
@@ -539,6 +536,41 @@
   }
 
   /* ---------- 入口 ---------- */
+  /** 新闻正文：图文穿插渲染。text 块按换行分段；image 块带说明。 */
+  function newsBodyHtml(blocks) {
+    return (blocks || []).map(function (block) {
+      if (block.type === 'image') {
+        return '<figure><img src="' + esc(block.src) + '" alt="' + esc(block.caption) + '" loading="lazy" decoding="async">' +
+          (block.caption ? '<figcaption>' + esc(block.caption) + '</figcaption>' : '') + '</figure>';
+      }
+      // 文字块：换行 = 分段（去掉空行）
+      return String(block.text || '').split(/\n+/).map(function (para) {
+        return para.trim();
+      }).filter(Boolean).map(function (para) {
+        return '<p>' + esc(para) + '</p>';
+      }).join('');
+    }).join('');
+  }
+
+  /** 课程片段：HTML5 video 直接播放（带封面 poster）。空则整段不输出。 */
+  function clipsHtml(clips) {
+    if (!clips || !clips.length) {
+      return '';
+    }
+    return '<section class="detail__block"><h2>课程片段</h2><div class="grid">' + clips.map(function (v) {
+      return '<figure class="card card--media"><div class="card__media"><video controls playsinline preload="none" poster="' + esc(v.cover) + '" src="' + esc(v.src) + '"></video></div>' +
+        '<figcaption class="card__body"><p class="card__title">' + esc(v.title) + '</p></figcaption></figure>';
+    }).join('') + '</div></section>';
+  }
+
+  // 供测试与扩展使用
+  window.BSLR_RENDER = {
+    newsBodyHtml: newsBodyHtml,
+    clipsHtml: clipsHtml,
+    sortNews: sortNews,
+    esc: esc
+  };
+
   var routes = {
     home: renderHome,
     courses: renderCourses,

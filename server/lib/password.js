@@ -29,12 +29,10 @@ function verifyPassword(plain, stored) {
   return crypto.timingSafeEqual(actual, expected);
 }
 
-/** 密码规则：10–128 位，至少 1 字母 + 1 数字。返回错误信息或 null。 */
+/** 密码规则：至少 6 位。返回错误信息或 null。 */
 function validatePasswordStrength(plain) {
   if (typeof plain !== 'string') return '密码必须是字符串';
-  if (plain.length < 10 || plain.length > 128) return '密码长度需在 10–128 位之间';
-  if (!/[a-zA-Z]/.test(plain)) return '密码至少需要包含 1 个字母';
-  if (!/[0-9]/.test(plain)) return '密码至少需要包含 1 个数字';
+  if (plain.length < 6 || plain.length > 128) return '密码长度需在 6–128 位之间';
   return null;
 }
 

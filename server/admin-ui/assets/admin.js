@@ -1095,7 +1095,7 @@
       fields.role = sel;
       wrap.append(field);
     }
-    mkInput(user ? '新密码（留空则不改）' : '初始密码（≥10 位，含字母和数字）', 'password', '', 'password');
+    mkInput(user ? '新密码（留空则不改）' : '初始密码（≥6 位）', 'password', '', 'password');
     if (user) {
       const field = el('div', 'field');
       const cb = el('input');
@@ -1167,7 +1167,7 @@
     oldP.placeholder = '原密码';
     const newP = el('input');
     newP.type = 'password';
-    newP.placeholder = '新密码（≥10 位，含字母和数字）';
+    newP.placeholder = '新密码（≥6 位）';
     const p = el('div', 'field');
     p.append(oldP);
     const p2 = el('div', 'field');

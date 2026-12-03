@@ -21,10 +21,8 @@ test('wrong password fails', () => {
 });
 
 test('strength rule', () => {
-  assert.equal(validatePasswordStrength('Passw0rd123'), null);
-  assert.notEqual(validatePasswordStrength('short1'), null); // 太短
-  assert.notEqual(validatePasswordStrength('onlylettersxx'), null); // 无数字
-  assert.notEqual(validatePasswordStrength('1234567890'), null); // 无字母
-  assert.notEqual(validatePasswordStrength('a'.repeat(129) + '1'), null); // 太长
+  assert.equal(validatePasswordStrength('123456'), null); // 6 位通过
+  assert.notEqual(validatePasswordStrength('12345'), null); // 太短
+  assert.notEqual(validatePasswordStrength('a'.repeat(129)), null); // 太长
   assert.notEqual(validatePasswordStrength(undefined), null);
 });
